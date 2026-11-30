@@ -130,7 +130,7 @@ const grid=document.getElementById('grid'),statusEl=document.getElementById('sta
 q=document.getElementById('q'),countrySel=document.getElementById('country'),catSel=document.getElementById('cat'),
 playerSec=document.getElementById('playerSec'),playerBox=document.getElementById('playerBox'),
 npTitle=document.getElementById('npTitle'),playMsg=document.getElementById('playMsg'),closeBtn=document.getElementById('closeBtn');
-let hls=null,curCountry='',lim=600,curCat='',curQ='';
+let hls=null,curCountry='',lim=600,curCat='',curQ='',curCh=null;
 function flag(cc){try{return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}catch(e){return ''}}
 function catName(k){return (CATS[k]||'General')}
 function fillSelects(){
@@ -180,9 +180,9 @@ function render(){
   clearTimeout(stT);
   stT=setTimeout(()=>{statusEl.textContent=n?(n>lim?`Mostrando ${lim} de ${n} canales. Al final hay un botón para ver más, o usa el buscador.`:`${n} canales`+(curCountry?'':' de todos los países')):'No encontré canales con esos filtros.'},900);
 }
-function stopPlayer(){if(hls){try{hls.destroy()}catch(e){}hls=null}playerBox.innerHTML='';playerSec.hidden=true}
+function stopPlayer(){curCh=null;if(hls){try{hls.destroy()}catch(e){}hls=null}playerBox.innerHTML='';playerSec.hidden=true}
 function play(i){
-  const d=DATA[i];stopPlayer();
+  const d=DATA[i];stopPlayer();curCh=i;
   playerSec.hidden=false;npTitle.textContent='Viendo: '+d[0];playMsg.textContent='';
   if(d[3]==='x'){playMsg.innerHTML='Este canal transmite en su sitio oficial: <a href="'+esc(d[4])+'" target="_blank" rel="noopener">abrir sitio oficial ↗</a>';playerSec.scrollIntoView({block:'start'});return}
   if(d[3]==='y'){playerBox.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${d[8]}?autoplay=1&rel=0" title="${esc(d[0])}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;playerSec.scrollIntoView({block:'start'});return}
@@ -200,6 +200,7 @@ function play(i){
     hls.loadSource(d[4]);hls.attachMedia(v);
   }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=d[4]}else{fail('Tu navegador no puede reproducir este canal. Prueba con Chrome, Edge o Firefox actualizados.');return}
   v.addEventListener('error',()=>{if(!hls)fail()});
+  const prm=v.play();if(prm&&prm.catch)prm.catch(()=>{playMsg.innerHTML='';const rb=document.createElement('button');rb.type='button';rb.className='btnSm';rb.textContent='▶ Toca para seguir viendo el canal';rb.addEventListener('click',()=>{playMsg.textContent='';v.play()});playMsg.appendChild(rb)});
 }
 grid.addEventListener('click',e=>{if(e.target.id==='moreBtn'){lim+=600;render();return}lim=lim;const b=e.target.closest('button.ch');if(b)play(+b.dataset.i)});
 closeBtn.addEventListener('click',stopPlayer);
@@ -207,12 +208,18 @@ q.addEventListener('input',()=>{curQ=q.value;lim=600;render()});
 countrySel.addEventListener('change',()=>{curCountry=countrySel.value;lim=600;fillCats();render()});
 catSel.addEventListener('change',()=>{curCat=catSel.value;lim=600;render()});
 fillSelects();render();
+// Tras una actualización, vuelve a poner el canal que la persona estaba viendo.
+try{
+  const re=localStorage.getItem('tvaReanudar');
+  if(re!==null){localStorage.removeItem('tvaReanudar');const ri=+re;if(DATA[ri])play(ri)}
+}catch(e){}
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.15";
+const TVA_VERSION="2026-11-30.16";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
+{"v":"2026-11-30.16","c":["La página ahora revisa sola si hay una versión nueva: al abrirla, cada 10 minutos y cuando vuelves a la pestaña. Solo te avisa en la barra de arriba, sin cortar el canal que estés viendo.","Al actualizar, la página recuerda el canal que estabas viendo y lo vuelve a poner después de recargarse. Si el video no empieza solo, aparece un botón para tocarlo y seguir viendo."]},
 {"v":"2026-11-30.15","c":["En el cuadro de comentarios se quitó la pregunta opcional sobre el canal: ahora solo escribes tu comentario y lo envías."]},
 {"v":"2026-11-30.14","c":["El aviso de abajo ahora es una sola línea, sin enlaces, y se quitó el texto de presentación de arriba."]},
 {"v":"2026-11-30.13","c":["8 canales nuevos de Ecuador: Ecuador TV, RTS, Oromar TV, Oromar TV+, Telerama, TV Legislativa, Educa TV y FM Mundo."]},
@@ -229,7 +236,7 @@ var aviso=document.getElementById('avisoAct');
 var msg=document.getElementById('msgAct');
 var btn=document.getElementById('btnAct');
 document.getElementById('verActual').textContent=TVA_VERSION;
-var avisado=false,ocupado=false;
+var avisado=false,ocupado=false,vNueva=null;
 function pedir(url,cb){
   var done=false,x=new XMLHttpRequest();
   function fin(t){if(done)return;done=true;cb(t)}
@@ -264,7 +271,14 @@ function cambiosNuevos(txt){
     return nuevos.length?nuevos:null;
   }catch(e){return null}
 }
-function mostrarDlg(v,lista){
+function irActualizar(v){
+  try{
+    localStorage.setItem('tvaNovPend',JSON.stringify({de:TVA_VERSION,a:v||''}));
+    if(typeof curCh!=='undefined'&&curCh!==null)localStorage.setItem('tvaReanudar',String(curCh));
+  }catch(e){}
+  location.href=location.pathname+'?v='+Date.now();
+}
+function mostrarDlg(v,lista,desde){
   var dlg=document.getElementById('novDlg');
   if(!dlg||typeof dlg.showModal!=='function')return false;
   document.getElementById('novTit').textContent='Novedades de la versión '+v;
@@ -273,8 +287,8 @@ function mostrarDlg(v,lista){
   html+='</ul>';
   document.getElementById('novLista').innerHTML=html;
   var act=document.getElementById('novAct');
-  act.onclick=function(){location.href=location.pathname+'?v='+Date.now()};
-  document.getElementById('novCerrar').onclick=function(){dlg.close()};
+  act.onclick=function(){irActualizar(v)};
+  document.getElementById('novCerrar').onclick=function(){dlg.close();if(desde&&desde.focus)desde.focus();};
   try{dlg.showModal();act.focus()}catch(e){return false}
   return true;
 }
@@ -289,21 +303,37 @@ function buscar(manual){
     ocupado=false;
     if(v===null){if(manual)msg.textContent='No pude revisar ahora, intenta más tarde.';return}
     if(v!==TVA_VERSION){
+      vNueva=v;
       if(!avisado){avisado=true;aviso.hidden=false}
       msg.textContent='Hay una versión nueva de TV Abierta. Usa el botón Actualizar ahora.';
       var mostrada=null;
       try{mostrada=localStorage.getItem('tvaNovVista')}catch(e){}
-      if(txt&&(manual||mostrada!==v)){
+      if(txt&&manual&&mostrada!==v){
         var lista=cambiosNuevos(txt);
-        if(lista&&mostrarDlg(v,lista)){try{localStorage.setItem('tvaNovVista',v)}catch(e){}}
+        if(lista&&mostrarDlg(v,lista,btn)){try{localStorage.setItem('tvaNovVista',v)}catch(e){}}
       }
     }else if(manual){msg.textContent='Tienes la versión más reciente ('+TVA_VERSION+').'}
   });
 }
 btn.addEventListener('click',function(){buscar(true)});
-document.getElementById('btnRecargar').addEventListener('click',function(){location.href=location.pathname+'?v='+Date.now()});
+document.getElementById('btnRecargar').addEventListener('click',function(){irActualizar(vNueva)});
+// Al volver de una actualización: muestra las novedades de la versión nueva.
+try{
+  var pend=JSON.parse(localStorage.getItem('tvaNovPend')||'null');
+  if(pend){
+    localStorage.removeItem('tvaNovPend');
+    var lp=[];
+    for(var pi=0;pi<TVA_CAMBIOS.length;pi++){
+      if(TVA_CAMBIOS[pi].v===pend.de)break;
+      lp.push(TVA_CAMBIOS[pi]);
+    }
+    if(lp.length)setTimeout(function(){if(mostrarDlg(pend.a||TVA_VERSION,lp,null)){try{localStorage.setItem('tvaNovVista',pend.a||TVA_VERSION)}catch(e){}}},900);
+  }
+}catch(e){}
+// Revisa al abrir la página, cada 10 minutos y al volver a la pestaña. Nunca recarga sola.
 setTimeout(function(){buscar(false)},4000);
-setInterval(function(){buscar(false)},30*60*1000);
+setInterval(function(){buscar(false)},10*60*1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)buscar(false)});
 })();
 </script>
 <script>
@@ -331,6 +361,7 @@ b.addEventListener('click',function(){
 </dialog>
 </body>
 </html>
+
 
 
 
