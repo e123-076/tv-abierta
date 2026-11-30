@@ -63,7 +63,6 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <div id="avisoAct" role="status" hidden>Hay una versión nueva de TV Abierta. <button id="btnRecargar" class="btnSm" type="button">Actualizar ahora</button></div>
 <header>
 <h1>📺 TV Abierta</h1>
-<p class="sub">Canales de televisión abiertos y legales, gratis, de México y de todo el mundo. Elige un canal y míralo aquí mismo, sin instalar nada.</p>
 <p><button id="btnVista" class="btnSm" type="button" aria-pressed="false">Cambiar a vista de teléfono</button></p>
 <div class="controls">
 <label for="q">Buscar canal</label>
@@ -84,7 +83,7 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <div id="grid"></div>
 </main>
 <footer>
-<p>Fuentes: listas comunitarias de transmisiones públicas <a href="https://github.com/Free-TV/IPTV">Free-TV/IPTV</a> e <a href="https://github.com/iptv-org/iptv">iptv-org</a>. Todas las señales son transmisiones abiertas publicadas por sus propios canales o por plataformas legales.</p>
+<p>Los canales pertenecen a sus dueños. Esta página solo reúne transmisiones oficiales y gratuitas.</p>
 <p>Si un canal no carga, puede estar fuera del aire, no transmitir las 24 horas o estar limitado a su país. Los canales de YouTube y Twitch se abren dentro de la página o en su sitio oficial.</p>
 <h2 class="donarTit">Apoya esta página</h2>
 <p>TV Abierta es gratis y se mantiene con trabajo voluntario. Si te sirve, puedes apoyar su mantenimiento con una donación por PayPal. El apoyo es para la página, no para los canales: cada canal pertenece a quien lo transmite.</p>
@@ -213,9 +212,10 @@ fillSelects();render();
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.13";
+const TVA_VERSION="2026-11-30.14";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
+{"v":"2026-11-30.14","c":["El aviso de abajo ahora es una sola línea, sin enlaces, y se quitó el texto de presentación de arriba."]},
 {"v":"2026-11-30.13","c":["8 canales nuevos de Ecuador: Ecuador TV, RTS, Oromar TV, Oromar TV+, Telerama, TV Legislativa, Educa TV y FM Mundo."]},
 {"v":"2026-11-30.12","c":["Nuevo: cuando hay una actualización, se abre este aviso de Novedades que te dice la versión nueva y qué cambió, con un botón para actualizar al momento."]},
 {"v":"2026-11-30.11","c":["Nuevo botón \"Compartir esta página\" abajo de los comentarios: en celular abre el menú para compartir y en computadora copia el enlace."]},
@@ -332,4 +332,5 @@ b.addEventListener('click',function(){
 </dialog>
 </body>
 </html>
+
 
