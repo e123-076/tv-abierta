@@ -60,7 +60,6 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 </head>
 <body>
 <a class="skip" href="#lista">Saltar a la lista de canales</a>
-<div id="avisoAct" role="status" hidden>Hay una versión nueva de TV Abierta. <button id="btnRecargar" class="btnSm" type="button">Actualizar ahora</button></div>
 <header>
 <h1>📺 TV Abierta</h1>
 <p><button id="btnVista" class="btnSm" type="button" aria-pressed="false">Cambiar a vista de teléfono</button></p>
@@ -208,9 +207,10 @@ try{
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.19";
+const TVA_VERSION="2026-11-30.20";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
+{"v":"2026-11-30.20","c":["Quitamos el aviso verde de arriba que se repetía. Ahora, cuando hay una versión nueva, solo sale el aviso de Novedades con su botón para actualizar."]},
 {"v":"2026-11-30.19","c":["Cuando hay una versión nueva, el aviso de Novedades ahora se abre solo en cuanto la página la detecta. Como siempre, puedes actualizar al momento o dejarlo para más tarde."]},
 {"v":"2026-11-30.18","c":["Se agregaron 3 canales nuevos con señal directa: Paraguay TV (Paraguay), TaiwanPlus TV (Taiwán, en inglés) e Inooro TV (Kenia). Vuelven Paraguay, Taiwán y Kenia a la lista de países."]},
 {"v":"2026-11-30.17","c":["Se quitaron todos los canales que eran enlaces de YouTube y de Twitch (105 en total): ahora la página solo tiene canales de televisión por señal directa. Quedan 1129 canales."]},
@@ -227,7 +227,6 @@ var TVA_CAMBIOS=[
 ];
 (function(){
 var URLS=["index.html","https://raw.githubusercontent.com/e123-076/tv-abierta/main/index.html"];
-var aviso=document.getElementById('avisoAct');
 var msg=document.getElementById('msgAct');
 var btn=document.getElementById('btnAct');
 document.getElementById('verActual').textContent=TVA_VERSION;
@@ -299,7 +298,6 @@ function buscar(manual){
     if(v===null){if(manual)msg.textContent='No pude revisar ahora, intenta más tarde.';return}
     if(v!==TVA_VERSION){
       vNueva=v;
-      if(!avisado){avisado=true;aviso.hidden=false}
       msg.textContent='Hay una versión nueva de TV Abierta. Usa el botón Actualizar ahora.';
       var mostrada=null;
       try{mostrada=localStorage.getItem('tvaNovVista')}catch(e){}
@@ -311,7 +309,6 @@ function buscar(manual){
   });
 }
 btn.addEventListener('click',function(){buscar(true)});
-document.getElementById('btnRecargar').addEventListener('click',function(){irActualizar(vNueva)});
 // Al volver de una actualización: muestra las novedades de la versión nueva.
 try{
   var pend=JSON.parse(localStorage.getItem('tvaNovPend')||'null');
