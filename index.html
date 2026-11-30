@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TV Abierta — Canales gratis y legales</title>
 <meta name="description" content="Canales de TV abiertos y legales de México y el mundo, organizados por país y categoría.">
+<script>
+var LANG='es';
+try{var _s=localStorage.getItem('tvaIdioma');if(_s==='en'||_s==='es')LANG=_s;else{var _n=((navigator.languages&&navigator.languages[0])||navigator.language||'es')+'';LANG=_n.toLowerCase().indexOf('en')===0?'en':'es'}}catch(e){}
+function T(es,en){return LANG==='en'?en:es}
+document.documentElement.lang=LANG;
+var CATS_EN={"general": "General", "news": "News", "sports": "Sports", "entertainment": "Entertainment", "music": "Music", "religious": "Religion", "culture": "Culture", "kids": "Kids", "movies": "Movies", "legislative": "Government and Congress", "education": "Education", "business": "Business", "shop": "Shopping", "lifestyle": "Lifestyle", "documentary": "Documentaries", "series": "Series", "animation": "Animation", "weather": "Weather", "classic": "Classics", "comedy": "Comedy", "cooking": "Cooking", "family": "Family", "science": "Science", "auto": "Cars", "public": "Public", "travel": "Travel", "outdoor": "Outdoors", "relax": "Relax", "history": "History", "health": "Health", "fashion": "Fashion"};
+var CN_EN={"AL": "Albania", "AD": "Andorra", "AR": "Argentina", "AM": "Armenia", "AU": "Australia", "AT": "Austria", "AZ": "Azerbaijan", "BY": "Belarus", "BE": "Belgium", "BA": "Bosnia", "BR": "Brazil", "BG": "Bulgaria", "CA": "Canada", "TD": "Chad", "CL": "Chile", "CN": "China", "CR": "Costa Rica", "HR": "Croatia", "CY": "Cyprus", "CZ": "Czechia", "DK": "Denmark", "DO": "Dominican Rep.", "EC": "Ecuador", "EG": "Egypt", "EE": "Estonia", "FO": "Faroe Islands", "FI": "Finland", "FR": "France", "GE": "Georgia", "DE": "Germany", "GR": "Greece", "GL": "Greenland", "HK": "Hong Kong", "HU": "Hungary", "IS": "Iceland", "IN": "India", "ID": "Indonesia", "IR": "Iran", "IQ": "Iraq", "IE": "Ireland", "IL": "Israel", "IT": "Italy", "JP": "Japan", "KZ": "Kazakhstan", "KE": "Kenya", "KR": "South Korea", "XK": "Kosovo", "LV": "Latvia", "LT": "Lithuania", "LU": "Luxembourg", "MO": "Macau", "MT": "Malta", "MX": "Mexico", "MD": "Moldova", "MC": "Monaco", "MN": "Mongolia", "ME": "Montenegro", "NL": "Netherlands", "NG": "Nigeria", "KP": "North Korea", "MK": "North Macedonia", "NO": "Norway", "PY": "Paraguay", "PE": "Peru", "PL": "Poland", "PT": "Portugal", "QA": "Qatar", "RO": "Romania", "RU": "Russia", "SM": "San Marino", "SA": "Saudi Arabia", "RS": "Serbia", "SK": "Slovakia", "SI": "Slovenia", "SO": "Somalia", "ES": "Spain", "SE": "Sweden", "CH": "Switzerland", "TW": "Taiwan", "TT": "Trinidad and Tobago", "TR": "Turkey", "TM": "Turkmenistan", "GB": "United Kingdom", "UA": "Ukraine", "AE": "United Arab Emirates", "US": "United States", "VE": "Venezuela", "LB": "Lebanon", "MR": "Mauritania", "GH": "Ghana"};
+function cname(cc){return LANG==='en'?(CN_EN[cc]||CNAMES[cc]||cc):(CNAMES[cc]||cc)}
+</script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
 :root{--bg:#0f141a;--card:#1a222c;--card2:#222c38;--txt:#f5f7fa;--muted:#a8b3c0;--acc:#4fd1a5;--acc2:#57b8ff;--danger:#ff7a7a}
@@ -59,22 +68,27 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 </style>
 </head>
 <body>
-<a class="skip" href="#lista">Saltar a la lista de canales</a>
+<a class="skip" href="#lista" data-en="Skip to the channel list">Saltar a la lista de canales</a>
 <header>
 <h1>📺 TV Abierta</h1>
+<section id="cfg" aria-labelledby="cfgTit">
+<h2 id="cfgTit" class="donarTit" data-en="Settings">Configuración</h2>
+<p><label for="lang" data-en="Language" style="margin-right:.5rem">Idioma</label><select id="lang"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option></select></p>
+<p id="langMsg" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
 <p><button id="btnVista" class="btnSm" type="button" aria-pressed="false">Cambiar a vista de teléfono</button></p>
+</section>
 <div class="controls">
-<label for="q">Buscar canal</label>
+<label for="q" data-en="Search channel">Buscar canal</label>
 <input id="q" type="search" placeholder="Buscar canal…" autocomplete="off">
-<label for="country">País</label>
+<label for="country" data-en="Country">País</label>
 <select id="country"></select>
-<label for="cat">Categoría</label>
+<label for="cat" data-en="Category">Categoría</label>
 <select id="cat"></select>
 </div>
 <p id="status" role="status" aria-live="polite"></p>
 </header>
-<section id="playerSec" hidden aria-label="Reproductor">
-<div id="nowPlaying"><h2 id="npTitle"></h2><button id="closeBtn" type="button">✕ Cerrar</button></div>
+<section id="playerSec" hidden aria-label="Reproductor" data-en-aria="Player">
+<div id="nowPlaying"><h2 id="npTitle"></h2><button id="closeBtn" type="button" data-en="✕ Close">✕ Cerrar</button></div>
 <div id="playerBox"></div>
 <p id="playMsg"></p>
 </section>
@@ -82,39 +96,39 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <div id="grid"></div>
 </main>
 <footer>
-<p>Los canales pertenecen a sus dueños. Esta página solo reúne transmisiones oficiales y gratuitas.</p>
-<p>Si un canal no carga, puede estar fuera del aire, no transmitir las 24 horas o estar limitado a su país.</p>
-<h2 class="donarTit">Apoya esta página</h2>
-<p>TV Abierta es gratis y se mantiene con trabajo voluntario. Si te sirve, puedes apoyar su mantenimiento con una donación por PayPal. El apoyo es para la página, no para los canales: cada canal pertenece a quien lo transmite.</p>
-<p><a class="donarBtn" href="https://paypal.me/edwinballadares614" target="_blank" rel="noopener">Donar con PayPal (abre una ventana nueva)</a></p>
-<h2 class="donarTit">Comentarios y sugerencias</h2>
-<p>¿Un canal no carga, quieres sugerir uno nuevo o tienes algún comentario, bueno o malo? Escríbelo aquí y dale a enviar. No se pide tu correo ni nada personal; solo quien mantiene la página recibe tu mensaje.</p>
+<p data-en="Channels belong to their owners. This page only gathers official, free broadcasts.">Los canales pertenecen a sus dueños. Esta página solo reúne transmisiones oficiales y gratuitas.</p>
+<p data-en="If a channel does not load, it may be off the air, may not broadcast 24 hours, or may be limited to its country.">Si un canal no carga, puede estar fuera del aire, no transmitir las 24 horas o estar limitado a su país.</p>
+<h2 class="donarTit" data-en="Support this page">Apoya esta página</h2>
+<p data-en="If you like my work, you can support me with a voluntary donation.">Si te gusta mi trabajo, puedes apoyarme con una donación voluntaria.</p>
+<p><a class="donarBtn" href="https://paypal.me/edwinballadares614" target="_blank" rel="noopener" data-en="Donate with PayPal (opens a new window)">Donar con PayPal (abre una ventana nueva)</a></p>
+<h2 class="donarTit" data-en="Comments and suggestions">Comentarios y sugerencias</h2>
+<p data-en="Does a channel not load, do you want to suggest a new one, or do you have any comment, good or bad? Write it here and press send. We do not ask for your email or anything personal; only the person who maintains the page receives your message.">¿Un canal no carga, quieres sugerir uno nuevo o tienes algún comentario, bueno o malo? Escríbelo aquí y dale a enviar. No se pide tu correo ni nada personal; solo quien mantiene la página recibe tu mensaje.</p>
 <form id="fbForm" action="https://api.web3forms.com/submit" method="POST">
 <input type="hidden" name="access_key" value="a1432d1a-5531-4954-87f3-695dc884071f">
 <input type="hidden" name="subject" value="Nuevo comentario - TV Abierta">
 <input type="hidden" name="from_name" value="TV Abierta">
 <input type="hidden" name="redirect" value="https://web3forms.com/success">
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
-<label for="fbMsg">Tu comentario o sugerencia</label>
+<label for="fbMsg" data-en="Your comment or suggestion">Tu comentario o sugerencia</label>
 <textarea id="fbMsg" name="mensaje" rows="4" required style="display:block;width:100%;max-width:34rem;font-size:1.05rem;padding:.75rem .9rem;border-radius:.7rem;border:2px solid #33404f;background:#12181f;color:var(--txt)"></textarea>
-<button class="donarBtn" type="submit" style="border:0;cursor:pointer;font-size:1.05rem;margin-top:.8rem">Enviar comentario</button>
+<button class="donarBtn" type="submit" style="border:0;cursor:pointer;font-size:1.05rem;margin-top:.8rem" data-en="Send comment">Enviar comentario</button>
 </form>
 <p id="fbStatus" role="status" aria-live="polite"></p>
 <script>
-(function(){var f=document.getElementById('fbForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var st=document.getElementById('fbStatus');st.textContent='Enviando…';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.success){st.textContent='Gracias, tu comentario se envió.';f.reset();}else{st.textContent='No se pudo enviar. Inténtalo de nuevo.';}}).catch(function(){st.textContent='No se pudo enviar. Revisa tu conexión.';});});})();
+(function(){var f=document.getElementById('fbForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var st=document.getElementById('fbStatus');st.textContent=T('Enviando…','Sending…');fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.success){st.textContent=T('Gracias, tu comentario se envió.','Thank you, your comment was sent.');f.reset();}else{st.textContent=T('No se pudo enviar. Inténtalo de nuevo.','Could not send. Please try again.');}}).catch(function(){st.textContent=T('No se pudo enviar. Revisa tu conexión.','Could not send. Check your connection.');});});})();
 </script>
-<h2 class="donarTit">Compartir esta página</h2>
-<p>Si te gusta TV Abierta, compártela con tus amigos o conocidos.</p>
-<p><button id="btnShare" class="donarBtn" type="button" style="border:0;cursor:pointer;font-size:1.05rem">Compartir esta página</button></p>
+<h2 class="donarTit" data-en="Share this page">Compartir esta página</h2>
+<p data-en="If you like TV Abierta, share it with your friends or acquaintances.">Si te gusta TV Abierta, compártela con tus amigos o conocidos.</p>
+<p><button id="btnShare" class="donarBtn" type="button" style="border:0;cursor:pointer;font-size:1.05rem" data-en="Share this page">Compartir esta página</button></p>
 <p id="shareStatus" role="status" aria-live="polite"></p>
 <script>
-(function(){var b=document.getElementById('btnShare');if(!b)return;var st=document.getElementById('shareStatus');var url='https://e123-076.github.io/tv-abierta/';var title='TV Abierta';var text='TV Abierta: canales de televisión abiertos y gratis de muchos países, en una sola página.';
+(function(){var b=document.getElementById('btnShare');if(!b)return;var st=document.getElementById('shareStatus');var url='https://e123-076.github.io/tv-abierta/';var title='TV Abierta';function txt(){return T('TV Abierta: canales de televisión abiertos y gratis de muchos países, en una sola página.','TV Abierta: free, open TV channels from many countries, on a single page.')}
 function say(m){st.textContent='';setTimeout(function(){st.textContent=m;},50);}
-function legacy(){var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);b.focus();say(ok?'Enlace copiado':'No se pudo copiar. El enlace es '+url);}
-function copy(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){say('Enlace copiado');},legacy);}else{legacy();}}
-b.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,text:text,url:url}).catch(function(e){if(e&&e.name==='AbortError')return;copy();});}else{copy();}});})();
+function legacy(){var t=document.createElement('textarea');t.value=url;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(t);b.focus();say(ok?T('Enlace copiado','Link copied'):T('No se pudo copiar. El enlace es ','Could not copy. The link is ')+url);}
+function copy(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){say(T('Enlace copiado','Link copied'));},legacy);}else{legacy();}}
+b.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,text:txt(),url:url}).catch(function(e){if(e&&e.name==='AbortError')return;copy();});}else{copy();}});})();
 </script>
-<p>Versión de esta página: <span id="verActual"></span>. <button id="btnAct" class="btnSm" type="button">Buscar actualizaciones</button></p>
+<p><span data-en="Page version:">Versión de esta página:</span> <span id="verActual"></span>. <button id="btnAct" class="btnSm" type="button" data-en="Check for updates">Buscar actualizaciones</button></p>
 <p id="msgAct" role="status" aria-live="polite"></p>
 </footer>
 <script>
@@ -131,10 +145,10 @@ playerSec=document.getElementById('playerSec'),playerBox=document.getElementById
 npTitle=document.getElementById('npTitle'),playMsg=document.getElementById('playMsg'),closeBtn=document.getElementById('closeBtn');
 let hls=null,curCountry='',lim=600,curCat='',curQ='',curCh=null;
 function flag(cc){try{return String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)))}catch(e){return ''}}
-function catName(k){return (CATS[k]||'General')}
+function catName(k){return LANG==='en'?(CATS_EN[k]||'General'):(CATS[k]||'General')}
 function fillSelects(){
-  let opts='<option value="">🌎 Todos los países</option>';
-  for(const c of COUNTRIES){opts+=`<option value="${c[0]}">${flag(c[0])} ${c[1]} (${c[2]})</option>`}
+  let opts='<option value="">🌎 '+T('Todos los países','All countries')+'</option>';
+  for(const c of COUNTRIES){opts+=`<option value="${c[0]}">${flag(c[0])} ${cname(c[0])} (${c[2]})</option>`}
   countrySel.innerHTML=opts;
   fillCats();
 }
@@ -142,8 +156,8 @@ function fillCats(){
   const cnt={};let tot=0;
   DATA.forEach(d=>{if(curCountry&&d[1]!==curCountry)return;cnt[d[2]]=(cnt[d[2]]||0)+1;tot++});
   if(curCat&&!cnt[curCat])curCat='';
-  let co='<option value="">Todas las categorías ('+tot+')</option>';
-  Object.keys(cnt).sort((a,b)=>catName(a).localeCompare(catName(b),'es')).forEach(k=>{co+=`<option value="${k}"${k===curCat?' selected':''}>${catName(k)} (${cnt[k]})</option>`});
+  let co='<option value="">'+T('Todas las categorías','All categories')+' ('+tot+')</option>';
+  Object.keys(cnt).sort((a,b)=>catName(a).localeCompare(catName(b),LANG)).forEach(k=>{co+=`<option value="${k}"${k===curCat?' selected':''}>${catName(k)} (${cnt[k]})</option>`});
   catSel.innerHTML=co;
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
@@ -157,41 +171,41 @@ function render(){
   for(const d of LST){
     if(!qn&&curCountry&&d[1]!==curCountry)continue;
     if(curCat&&d[2]!==curCat)continue;
-    if(qn&&!(d[0].toLowerCase().includes(qn)||(CNAMES[d[1]]||'').toLowerCase().includes(qn)))continue;
+    if(qn&&!(d[0].toLowerCase().includes(qn)||((CNAMES[d[1]]||'')+' '+(CN_EN[d[1]]||'')).toLowerCase().includes(qn)))continue;
     n++;
     if(n>lim)continue;
     let badges='';
-    if(d[6]&1)badges+='<span class="badge warn">Solo en su país</span>';
-    if(d[6]&2)badges+='<span class="badge">No 24/7</span>';
-    flat.push(`<li><button type="button" class="ch" data-i="${d[7]}" aria-label="Ver ${esc(d[0])} de ${esc(CNAMES[d[1]]||d[1])}">`
+    if(d[6]&1)badges+='<span class="badge warn">'+T('Solo en su país','Only in its country')+'</span>';
+    if(d[6]&2)badges+='<span class="badge">'+T('No 24/7','Not 24/7')+'</span>';
+    flat.push(`<li><button type="button" class="ch" data-i="${d[7]}" aria-label="${T('Ver','Watch')} ${esc(d[0])} ${T('de','from')} ${esc(cname(d[1]))}">`
       +(d[5]?`<img src="${esc(d[5])}" alt="" loading="lazy" onerror="this.style.display='none'">`:'')
       +`<span class="nm">${esc(d[0])}</span>`
-      +`<span class="mt">${flag(d[1])} ${esc(CNAMES[d[1]]||d[1])} · ${esc(catName(d[2]))}</span>`
+      +`<span class="mt">${flag(d[1])} ${esc(cname(d[1]))} · ${esc(catName(d[2]))}</span>`
       +(badges?`<span>${badges}</span>`:'')
       +`</button></li>`);
   }
   let html='';
   if(flat.length)html+=`<ul class="grid">${flat.join('')}</ul>`;
-  if(n>lim)html+=`<p><button type="button" id="moreBtn">Mostrar más canales (${n-lim} restantes)</button></p>`;
+  if(n>lim)html+=`<p><button type="button" id="moreBtn">${T('Mostrar más canales','Show more channels')} (${n-lim} ${T('restantes','left')})</button></p>`;
   grid.innerHTML=html;
   clearTimeout(stT);
-  stT=setTimeout(()=>{statusEl.textContent=n?(n>lim?`Mostrando ${lim} de ${n} canales. Al final hay un botón para ver más, o usa el buscador.`:`${n} canales`+(curCountry?'':' de todos los países')):'No encontré canales con esos filtros.'},900);
+  stT=setTimeout(()=>{statusEl.textContent=n?(n>lim?T(`Mostrando ${lim} de ${n} canales. Al final hay un botón para ver más, o usa el buscador.`,`Showing ${lim} of ${n} channels. At the end there is a button to see more, or use the search box.`):T(`${n} canales`+(curCountry?'':' de todos los países'),`${n} channels`+(curCountry?'':' from all countries'))):T('No encontré canales con esos filtros.','I found no channels with those filters.')},900);
 }
 function stopPlayer(){curCh=null;if(hls){try{hls.destroy()}catch(e){}hls=null}playerBox.innerHTML='';playerSec.hidden=true}
 function play(i){
   const d=DATA[i];stopPlayer();curCh=i;
-  playerSec.hidden=false;npTitle.textContent='Viendo: '+d[0];playMsg.textContent='';
-  if(d[3]==='x'){playMsg.innerHTML='Este canal transmite en su sitio oficial: <a href="'+esc(d[4])+'" target="_blank" rel="noopener">abrir sitio oficial ↗</a>';playerSec.scrollIntoView({block:'start'});return}
+  playerSec.hidden=false;npTitle.textContent=T('Viendo: ','Watching: ')+d[0];playMsg.textContent='';
+  if(d[3]==='x'){playMsg.innerHTML=T('Este canal transmite en su sitio oficial: ','This channel broadcasts on its official site: ')+'<a href="'+esc(d[4])+'" target="_blank" rel="noopener">'+T('abrir sitio oficial ↗','open official site ↗')+'</a>';playerSec.scrollIntoView({block:'start'});return}
   const v=document.createElement('video');v.controls=true;v.autoplay=true;v.muted=false;v.playsInline=true;
   playerBox.innerHTML='';playerBox.appendChild(v);playerSec.scrollIntoView({block:'start'});
-  const fail=(msg)=>{playMsg.textContent=msg||'Este canal no cargó. Puede estar fuera del aire o bloqueado en tu país. Prueba otro.'};
+  const fail=(msg)=>{playMsg.textContent=msg||T('Este canal no cargó. Puede estar fuera del aire o bloqueado en tu país. Prueba otro.','This channel did not load. It may be off the air or blocked in your country. Try another one.')};
   if(window.Hls&&Hls.isSupported()){
     hls=new Hls({enableWorker:true});
     hls.on(Hls.Events.ERROR,(ev,data)=>{if(data&&data.fatal)fail()});
     hls.loadSource(d[4]);hls.attachMedia(v);
-  }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=d[4]}else{fail('Tu navegador no puede reproducir este canal. Prueba con Chrome, Edge o Firefox actualizados.');return}
+  }else if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=d[4]}else{fail(T('Tu navegador no puede reproducir este canal. Prueba con Chrome, Edge o Firefox actualizados.','Your browser cannot play this channel. Try an up-to-date Chrome, Edge or Firefox.'));return}
   v.addEventListener('error',()=>{if(!hls)fail()});
-  const prm=v.play();if(prm&&prm.catch)prm.catch(()=>{playMsg.innerHTML='';const rb=document.createElement('button');rb.type='button';rb.className='btnSm';rb.textContent='▶ Toca para seguir viendo el canal';rb.addEventListener('click',()=>{playMsg.textContent='';v.play()});playMsg.appendChild(rb)});
+  const prm=v.play();if(prm&&prm.catch)prm.catch(()=>{playMsg.innerHTML='';const rb=document.createElement('button');rb.type='button';rb.className='btnSm';rb.textContent=T('▶ Toca para seguir viendo el canal','▶ Tap to keep watching the channel');rb.addEventListener('click',()=>{playMsg.textContent='';v.play()});playMsg.appendChild(rb)});
 }
 grid.addEventListener('click',e=>{if(e.target.id==='moreBtn'){lim+=600;render();return}lim=lim;const b=e.target.closest('button.ch');if(b)play(+b.dataset.i)});
 closeBtn.addEventListener('click',stopPlayer);
@@ -207,24 +221,25 @@ try{
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.21";
+const TVA_VERSION="2026-11-30.22";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
-{"v":"2026-11-30.21","c":["Canal infantil nuevo de España: TVG Pequerrechos (televisión pública de Galicia, en gallego). Ya estaban los infantiles TVG Cativos, TVG Mociños, Clan Internacional, TRT Çocuk (Turquía), EBS Kids (Corea), Balapan (Kazajistán) y ETV2 (Estonia). Para verlos, elige la categoría Infantil."]},
-{"v":"2026-11-30.20","c":["Quitamos el aviso verde de arriba que se repetía. Ahora, cuando hay una versión nueva, solo sale el aviso de Novedades con su botón para actualizar."]},
-{"v":"2026-11-30.19","c":["Cuando hay una versión nueva, el aviso de Novedades ahora se abre solo en cuanto la página la detecta. Como siempre, puedes actualizar al momento o dejarlo para más tarde."]},
-{"v":"2026-11-30.18","c":["Se agregaron 3 canales nuevos con señal directa: Paraguay TV (Paraguay), TaiwanPlus TV (Taiwán, en inglés) e Inooro TV (Kenia). Vuelven Paraguay, Taiwán y Kenia a la lista de países."]},
-{"v":"2026-11-30.17","c":["Se quitaron todos los canales que eran enlaces de YouTube y de Twitch (105 en total): ahora la página solo tiene canales de televisión por señal directa. Quedan 1129 canales."]},
-{"v":"2026-11-30.16","c":["La página ahora revisa sola si hay una versión nueva: al abrirla, cada 10 minutos y cuando vuelves a la pestaña. Solo te avisa en la barra de arriba, sin cortar el canal que estés viendo.","Al actualizar, la página recuerda el canal que estabas viendo y lo vuelve a poner después de recargarse. Si el video no empieza solo, aparece un botón para tocarlo y seguir viendo."]},
-{"v":"2026-11-30.15","c":["En el cuadro de comentarios se quitó la pregunta opcional sobre el canal: ahora solo escribes tu comentario y lo envías."]},
-{"v":"2026-11-30.14","c":["El aviso de abajo ahora es una sola línea, sin enlaces, y se quitó el texto de presentación de arriba."]},
-{"v":"2026-11-30.13","c":["8 canales nuevos de Ecuador: Ecuador TV, RTS, Oromar TV, Oromar TV+, Telerama, TV Legislativa, Educa TV y FM Mundo."]},
-{"v":"2026-11-30.12","c":["Nuevo: cuando hay una actualización, se abre este aviso de Novedades que te dice la versión nueva y qué cambió, con un botón para actualizar al momento."]},
-{"v":"2026-11-30.11","c":["Nuevo botón \"Compartir esta página\" abajo de los comentarios: en celular abre el menú para compartir y en computadora copia el enlace."]},
-{"v":"2026-11-30.10","c":["Nuevo cuadro de \"Comentarios y sugerencias\" hasta abajo de la página: puedes escribirnos sin dar tu correo ni nada personal."]},
-{"v":"2026-11-30.9","c":["Nuevo botón \"Cambiar a vista de teléfono\" debajo del título: la página se angosta como si la vieras en celular, y tu elección se guarda."]},
-{"v":"2026-11-30.8","c":["Nuevo apartado \"Apoya esta página\" con un botón para donar por PayPal y ayudar a mantener la página."]},
-{"v":"2026-11-30.5","c":["Lista de canales más simple, canales nuevos de México y de más países, y canales que ya no funcionaban eliminados."]}
+{"v": "2026-11-30.22", "c": ["Nuevo: ajuste de idioma. En la nueva sección Configuración puedes elegir español o inglés. La página elige sola según el idioma de tu navegador, recuerda tu elección y avisa el cambio. Todo lo de la página está traducido, también este aviso. Además, arreglamos que el aviso de Novedades se abría dos veces."], "e": ["New: language setting. In the new Settings section you can choose Spanish or English. The page picks one by itself from your browser language, remembers your choice, and announces the change. Everything on the page is translated, including this notice. We also fixed the What is new notice opening twice."]},
+{"v": "2026-11-30.21", "c": ["Canal infantil nuevo de España: TVG Pequerrechos (televisión pública de Galicia, en gallego). Ya estaban los infantiles TVG Cativos, TVG Mociños, Clan Internacional, TRT Çocuk (Turquía), EBS Kids (Corea), Balapan (Kazajistán) y ETV2 (Estonia). Para verlos, elige la categoría Infantil."], "e": ["New kids channel from Spain: TVG Pequerrechos (Galicia public television, in Galician). The kids channels TVG Cativos, TVG Mociños, Clan Internacional, TRT Çocuk (Turkey), EBS Kids (Korea), Balapan (Kazakhstan) and ETV2 (Estonia) were already there. To watch them, choose the Kids category."]},
+{"v": "2026-11-30.20", "c": ["Quitamos el aviso verde de arriba que se repetía. Ahora, cuando hay una versión nueva, solo sale el aviso de Novedades con su botón para actualizar."], "e": ["We removed the green bar at the top that kept repeating. Now, when there is a new version, only the What is new notice appears, with its update button."]},
+{"v": "2026-11-30.19", "c": ["Cuando hay una versión nueva, el aviso de Novedades ahora se abre solo en cuanto la página la detecta. Como siempre, puedes actualizar al momento o dejarlo para más tarde."], "e": ["When there is a new version, the What is new notice now opens by itself as soon as the page detects it. As always, you can update right away or leave it for later."]},
+{"v": "2026-11-30.18", "c": ["Se agregaron 3 canales nuevos con señal directa: Paraguay TV (Paraguay), TaiwanPlus TV (Taiwán, en inglés) e Inooro TV (Kenia). Vuelven Paraguay, Taiwán y Kenia a la lista de países."], "e": ["3 new channels with a direct signal were added: Paraguay TV (Paraguay), TaiwanPlus TV (Taiwan, in English) and Inooro TV (Kenya). Paraguay, Taiwan and Kenya are back in the country list."]},
+{"v": "2026-11-30.17", "c": ["Se quitaron todos los canales que eran enlaces de YouTube y de Twitch (105 en total): ahora la página solo tiene canales de televisión por señal directa. Quedan 1129 canales."], "e": ["All channels that were YouTube and Twitch links were removed (105 in total): the page now only has TV channels with a direct signal. 1129 channels remain."]},
+{"v": "2026-11-30.16", "c": ["La página ahora revisa sola si hay una versión nueva: al abrirla, cada 10 minutos y cuando vuelves a la pestaña. Solo te avisa en la barra de arriba, sin cortar el canal que estés viendo.", "Al actualizar, la página recuerda el canal que estabas viendo y lo vuelve a poner después de recargarse. Si el video no empieza solo, aparece un botón para tocarlo y seguir viendo."], "e": ["The page now checks by itself for a new version: when you open it, every 10 minutes and when you return to the tab. It only tells you in the top bar, without interrupting the channel you are watching.", "When updating, the page remembers the channel you were watching and puts it back after reloading. If the video does not start by itself, a button appears to tap and keep watching."]},
+{"v": "2026-11-30.15", "c": ["En el cuadro de comentarios se quitó la pregunta opcional sobre el canal: ahora solo escribes tu comentario y lo envías."], "e": ["In the comments box the optional question about the channel was removed: now you only write your comment and send it."]},
+{"v": "2026-11-30.14", "c": ["El aviso de abajo ahora es una sola línea, sin enlaces, y se quitó el texto de presentación de arriba."], "e": ["The notice at the bottom is now a single line, with no links, and the intro text at the top was removed."]},
+{"v": "2026-11-30.13", "c": ["8 canales nuevos de Ecuador: Ecuador TV, RTS, Oromar TV, Oromar TV+, Telerama, TV Legislativa, Educa TV y FM Mundo."], "e": ["8 new channels from Ecuador: Ecuador TV, RTS, Oromar TV, Oromar TV+, Telerama, TV Legislativa, Educa TV and FM Mundo."]},
+{"v": "2026-11-30.12", "c": ["Nuevo: cuando hay una actualización, se abre este aviso de Novedades que te dice la versión nueva y qué cambió, con un botón para actualizar al momento."], "e": ["New: when there is an update, this What is new notice opens and tells you the new version and what changed, with a button to update right away."]},
+{"v": "2026-11-30.11", "c": ["Nuevo botón \"Compartir esta página\" abajo de los comentarios: en celular abre el menú para compartir y en computadora copia el enlace."], "e": ["New \"Share this page\" button below the comments: on a phone it opens the share menu and on a computer it copies the link."]},
+{"v": "2026-11-30.10", "c": ["Nuevo cuadro de \"Comentarios y sugerencias\" hasta abajo de la página: puedes escribirnos sin dar tu correo ni nada personal."], "e": ["New \"Comments and suggestions\" box at the bottom of the page: you can write to us without giving your email or anything personal."]},
+{"v": "2026-11-30.9", "c": ["Nuevo botón \"Cambiar a vista de teléfono\" debajo del título: la página se angosta como si la vieras en celular, y tu elección se guarda."], "e": ["New \"Switch to phone view\" button under the title: the page narrows as if you were on a phone, and your choice is saved."]},
+{"v": "2026-11-30.8", "c": ["Nuevo apartado \"Apoya esta página\" con un botón para donar por PayPal."], "e": ["New \"Support this page\" section with a button to donate through PayPal."]},
+{"v": "2026-11-30.5", "c": ["Lista de canales más simple, canales nuevos de México y de más países, y canales que ya no funcionaban eliminados."], "e": ["Simpler channel list, new channels from Mexico and more countries, and channels that no longer worked were removed."]}
 ];
 (function(){
 var URLS=["index.html","https://raw.githubusercontent.com/e123-076/tv-abierta/main/index.html"];
@@ -276,53 +291,46 @@ function irActualizar(v){
 function mostrarDlg(v,lista,desde){
   var dlg=document.getElementById('novDlg');
   if(!dlg||typeof dlg.showModal!=='function')return false;
-  document.getElementById('novTit').textContent='Novedades de la versión '+v;
+  if(dlg.open)return true;
+  var prev=document.activeElement;
+  document.getElementById('novTit').textContent=T('Novedades de la versión ','What is new in version ')+v;
   var html='<ul>';
-  lista.forEach(function(e){e.c.forEach(function(t){html+='<li>'+t+'</li>'})});
+  lista.forEach(function(e){((LANG==='en'&&e.e)?e.e:e.c).forEach(function(t){html+='<li>'+t+'</li>'})});
   html+='</ul>';
   document.getElementById('novLista').innerHTML=html;
   var act=document.getElementById('novAct');
   act.onclick=function(){irActualizar(v)};
-  document.getElementById('novCerrar').onclick=function(){dlg.close();if(desde&&desde.focus)desde.focus();};
+  var volver=function(){var t=(prev&&prev!==document.body&&document.body.contains(prev))?prev:desde;if(t&&t.focus)t.focus()};
+  document.getElementById('novCerrar').onclick=function(){dlg.close();};
+  dlg.onclose=volver;
   try{dlg.showModal();act.focus()}catch(e){return false}
   return true;
 }
 function buscar(manual){
   if(ocupado)return;
   ocupado=true;
-  if(manual)msg.textContent='Buscando actualizaciones…';
-  var fuera=setTimeout(function(){if(ocupado){ocupado=false;if(manual)msg.textContent='No pude revisar ahora, intenta más tarde.'}},25000);
+  if(manual)msg.textContent=T('Buscando actualizaciones…','Checking for updates…');
+  var fuera=setTimeout(function(){if(ocupado){ocupado=false;if(manual)msg.textContent=T('No pude revisar ahora, intenta más tarde.','I could not check right now, try again later.')}},25000);
   intentar(0,function(v,txt){
     clearTimeout(fuera);
     if(!ocupado)return;
     ocupado=false;
-    if(v===null){if(manual)msg.textContent='No pude revisar ahora, intenta más tarde.';return}
+    if(v===null){if(manual)msg.textContent=T('No pude revisar ahora, intenta más tarde.','I could not check right now, try again later.');return}
     if(v!==TVA_VERSION){
       vNueva=v;
-      msg.textContent='Hay una versión nueva de TV Abierta. Usa el botón Actualizar ahora.';
+      msg.textContent=T('Hay una versión nueva de TV Abierta. Usa el botón Actualizar ahora.','There is a new version of TV Abierta. Use the Update now button.');
       var mostrada=null;
       try{mostrada=localStorage.getItem('tvaNovVista')}catch(e){}
       if(txt&&(manual||mostrada!==v)){
         var lista=cambiosNuevos(txt);
         if(lista&&mostrarDlg(v,lista,btn)){try{localStorage.setItem('tvaNovVista',v)}catch(e){}}
       }
-    }else if(manual){msg.textContent='Tienes la versión más reciente ('+TVA_VERSION+').'}
+    }else if(manual){msg.textContent=T('Tienes la versión más reciente (','You have the latest version (')+TVA_VERSION+').'}
   });
 }
 btn.addEventListener('click',function(){buscar(true)});
-// Al volver de una actualización: muestra las novedades de la versión nueva.
-try{
-  var pend=JSON.parse(localStorage.getItem('tvaNovPend')||'null');
-  if(pend){
-    localStorage.removeItem('tvaNovPend');
-    var lp=[];
-    for(var pi=0;pi<TVA_CAMBIOS.length;pi++){
-      if(TVA_CAMBIOS[pi].v===pend.de)break;
-      lp.push(TVA_CAMBIOS[pi]);
-    }
-    if(lp.length)setTimeout(function(){if(mostrarDlg(pend.a||TVA_VERSION,lp,null)){try{localStorage.setItem('tvaNovVista',pend.a||TVA_VERSION)}catch(e){}}},900);
-  }
-}catch(e){}
+// Al volver de una actualización ya no se abre otra vez el aviso: ya se mostró antes de actualizar.
+try{localStorage.removeItem('tvaNovPend')}catch(e){}
 // Revisa al abrir la página, cada 10 minutos y al volver a la pestaña. Nunca recarga sola.
 setTimeout(function(){buscar(false)},4000);
 setInterval(function(){buscar(false)},10*60*1000);
@@ -334,12 +342,13 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)busc
 var b=document.getElementById('btnVista');
 function pinta(tel){
   document.body.classList.toggle('vTel',tel);
-  b.textContent=tel?'Cambiar a vista de computadora':'Cambiar a vista de teléfono';
+  b.textContent=tel?T('Cambiar a vista de computadora','Switch to computer view'):T('Cambiar a vista de teléfono','Switch to phone view');
   b.setAttribute('aria-pressed',tel?'true':'false');
 }
 var tel=false;
 try{tel=localStorage.getItem('tvaVista')==='tel'}catch(e){}
 pinta(tel);
+window.tvaRepinta=function(){pinta(tel)};
 b.addEventListener('click',function(){
   tel=!tel;pinta(tel);
   try{localStorage.setItem('tvaVista',tel?'tel':'pc')}catch(e){}
@@ -347,11 +356,48 @@ b.addEventListener('click',function(){
 })();
 </script>
 <dialog id="novDlg" aria-labelledby="novTit">
-<h2 id="novTit">Novedades</h2>
+<h2 id="novTit" data-en="What is new">Novedades</h2>
 <div id="novLista"></div>
-<p class="novBtns"><button id="novAct" class="donarBtn" type="button" style="border:0;cursor:pointer;font-size:1.05rem">Actualizar ahora</button>
-<button id="novCerrar" class="btnSm" type="button">Más tarde</button></p>
+<p class="novBtns"><button id="novAct" class="donarBtn" type="button" style="border:0;cursor:pointer;font-size:1.05rem" data-en="Update now">Actualizar ahora</button>
+<button id="novCerrar" class="btnSm" type="button" data-en="Later">Más tarde</button></p>
 </dialog>
+<script>
+(function(){
+var sel=document.getElementById('lang'),lm=document.getElementById('langMsg');
+function applyStatic(){
+  document.querySelectorAll('[data-en]').forEach(function(el){
+    if(!el.hasAttribute('data-es'))el.setAttribute('data-es',el.textContent);
+    el.textContent=LANG==='en'?el.getAttribute('data-en'):el.getAttribute('data-es');
+  });
+  document.querySelectorAll('[data-en-aria]').forEach(function(el){
+    if(!el.hasAttribute('data-es-aria'))el.setAttribute('data-es-aria',el.getAttribute('aria-label')||'');
+    el.setAttribute('aria-label',LANG==='en'?el.getAttribute('data-en-aria'):el.getAttribute('data-es-aria'));
+  });
+  q.placeholder=T('Buscar canal…','Search channel…');
+  document.title=T('TV Abierta — Canales gratis y legales','TV Abierta — Free and legal channels');
+  var md=document.querySelector('meta[name=description]');
+  if(md)md.setAttribute('content',T('Canales de TV abiertos y legales de México y el mundo, organizados por país y categoría.','Free and legal TV channels from Mexico and the world, organized by country and category.'));
+  document.documentElement.lang=LANG;
+  sel.value=LANG;
+}
+function refresh(){
+  applyStatic();
+  fillSelects();countrySel.value=curCountry;fillCats();
+  render();
+  if(window.tvaRepinta)window.tvaRepinta();
+  if(curCh!==null&&DATA[curCh])npTitle.textContent=T('Viendo: ','Watching: ')+DATA[curCh][0];
+  var ma=document.getElementById('msgAct');if(ma)ma.textContent='';
+}
+sel.addEventListener('change',function(){
+  LANG=sel.value==='en'?'en':'es';
+  try{localStorage.setItem('tvaIdioma',LANG)}catch(e){}
+  refresh();
+  lm.textContent='';
+  setTimeout(function(){lm.textContent=T('Idioma cambiado a español. La página ahora está en español.','Language changed to English. The page is now in English.')},60);
+});
+refresh();
+})();
+</script>
 </body>
 </html>
 
