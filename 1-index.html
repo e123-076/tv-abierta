@@ -63,7 +63,6 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <div id="avisoAct" role="status" hidden>Hay una versión nueva de TV Abierta. <button id="btnRecargar" class="btnSm" type="button">Actualizar ahora</button></div>
 <header>
 <h1>📺 TV Abierta</h1>
-<p class="sub">Canales de televisión abiertos y legales, gratis, de México y de todo el mundo. Elige un canal y míralo aquí mismo, sin instalar nada.</p>
 <p><button id="btnVista" class="btnSm" type="button" aria-pressed="false">Cambiar a vista de teléfono</button></p>
 <div class="controls">
 <label for="q">Buscar canal</label>
@@ -99,8 +98,6 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" aria-hidden="true">
 <label for="fbMsg">Tu comentario o sugerencia</label>
 <textarea id="fbMsg" name="mensaje" rows="4" required style="display:block;width:100%;max-width:34rem;font-size:1.05rem;padding:.75rem .9rem;border-radius:.7rem;border:2px solid #33404f;background:#12181f;color:var(--txt)"></textarea>
-<label for="fbCanal" style="margin-top:.6rem;display:block">¿De qué canal hablas? (opcional)</label>
-<input id="fbCanal" name="canal" type="text" style="max-width:34rem">
 <button class="donarBtn" type="submit" style="border:0;cursor:pointer;font-size:1.05rem;margin-top:.8rem">Enviar comentario</button>
 </form>
 <p id="fbStatus" role="status" aria-live="polite"></p>
@@ -213,10 +210,11 @@ fillSelects();render();
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.14";
+const TVA_VERSION="2026-11-30.15";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
-{"v":"2026-11-30.14","c":["El aviso de abajo ahora es una sola línea, sin enlaces."]},
+{"v":"2026-11-30.15","c":["En el cuadro de comentarios se quitó la pregunta opcional sobre el canal: ahora solo escribes tu comentario y lo envías."]},
+{"v":"2026-11-30.14","c":["El aviso de abajo ahora es una sola línea, sin enlaces, y se quitó el texto de presentación de arriba."]},
 {"v":"2026-11-30.13","c":["8 canales nuevos de Ecuador: Ecuador TV, RTS, Oromar TV, Oromar TV+, Telerama, TV Legislativa, Educa TV y FM Mundo."]},
 {"v":"2026-11-30.12","c":["Nuevo: cuando hay una actualización, se abre este aviso de Novedades que te dice la versión nueva y qué cambió, con un botón para actualizar al momento."]},
 {"v":"2026-11-30.11","c":["Nuevo botón \"Compartir esta página\" abajo de los comentarios: en celular abre el menú para compartir y en computadora copia el enlace."]},
@@ -333,5 +331,6 @@ b.addEventListener('click',function(){
 </dialog>
 </body>
 </html>
+
 
 
