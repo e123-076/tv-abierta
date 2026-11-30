@@ -71,6 +71,11 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <a class="skip" href="#lista" data-en="Skip to the channel list">Saltar a la lista de canales</a>
 <header>
 <h1>📺 TV Abierta</h1>
+<section id="apoyo" aria-labelledby="apoyoTit">
+<h2 id="apoyoTit" class="donarTit" data-en="Support this page">Apoya esta página</h2>
+<p data-en="If you like my work, you can support me with a voluntary donation.">Si te gusta mi trabajo, puedes apoyarme con una donación voluntaria.</p>
+<p><a class="donarBtn" href="https://paypal.me/edwinballadares614" target="_blank" rel="noopener" data-en="Donate with PayPal (opens a new window)">Donar con PayPal (abre una ventana nueva)</a></p>
+</section>
 <section id="cfg" aria-labelledby="cfgTit">
 <h2 id="cfgTit" class="donarTit" data-en="Settings">Configuración</h2>
 <p><label for="lang" data-en="Language" style="margin-right:.5rem">Idioma</label><select id="lang"><option value="es" lang="es">Español</option><option value="en" lang="en">English</option></select></p>
@@ -98,9 +103,6 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <footer>
 <p data-en="Channels belong to their owners. This page only gathers official, free broadcasts.">Los canales pertenecen a sus dueños. Esta página solo reúne transmisiones oficiales y gratuitas.</p>
 <p data-en="If a channel does not load, it may be off the air, may not broadcast 24 hours a day, or may be limited to its country.">Si un canal no carga, puede estar fuera del aire, no transmitir las 24 horas o estar limitado a su país.</p>
-<h2 class="donarTit" data-en="Support this page">Apoya esta página</h2>
-<p data-en="If you like my work, you can support me with a voluntary donation.">Si te gusta mi trabajo, puedes apoyarme con una donación voluntaria.</p>
-<p><a class="donarBtn" href="https://paypal.me/edwinballadares614" target="_blank" rel="noopener" data-en="Donate with PayPal (opens a new window)">Donar con PayPal (abre una ventana nueva)</a></p>
 <h2 class="donarTit" data-en="Comments and suggestions">Comentarios y sugerencias</h2>
 <p data-en="Is a channel not loading, do you want to suggest a new one, or do you have any feedback, good or bad? Write it here and press Send.">¿Un canal no carga, quieres sugerir uno nuevo o tienes algún comentario, bueno o malo? Escríbelo aquí y dale a enviar. No se pide tu correo ni nada personal; solo quien mantiene la página recibe tu mensaje.</p>
 <form id="fbForm" action="https://api.web3forms.com/submit" method="POST">
@@ -221,9 +223,10 @@ try{
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.24";
+const TVA_VERSION="2026-11-30.25";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
+{"v": "2026-11-30.25", "c": ["El botón de donar ahora está arriba, justo después del título, para que se encuentre más rápido."], "e": ["The donate button is now at the top, right after the title, so it is easier to find."]},
 {"v": "2026-11-30.24", "c": ["Quité 3 canales que ya no funcionaban: K2, Frisbee y NRT 4 Monclova."], "e": ["Removed 3 channels that no longer worked: K2, Frisbee and NRT 4 Monclova."]},
 {"v": "2026-11-30.23", "c": ["Corregí detalles del inglés."], "e": ["Fixed some details in the English text."]},
 {"v": "2026-11-30.22", "c": ["Nuevo: ajuste de idioma. En la nueva sección Configuración puedes elegir español o inglés. La página elige sola según el idioma de tu navegador, recuerda tu elección y avisa el cambio. Todo lo de la página está traducido, también este aviso. Además, arreglamos que el aviso de Novedades se abría dos veces."], "e": ["New: language setting. In the new Settings section you can choose Spanish or English. The page picks one by itself from your browser language, remembers your choice, and announces the change. Everything on the page is translated, including this notice. We also fixed the What's new notice opening twice."]},
