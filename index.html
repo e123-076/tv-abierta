@@ -164,6 +164,7 @@ function fillCats(){
 }
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 let stT=null;
+DATA.forEach((d,j)=>{d[7]=j});
 const ORD=DATA.slice().sort((a,b)=>(b[1]==='MX')-(a[1]==='MX'));
 function render(){
   const qn=curQ.trim().toLowerCase();
