@@ -116,8 +116,31 @@ body.vTel header,body.vTel main,body.vTel footer,body.vTel #playerSec,body.vTel 
 <button class="donarBtn" type="submit" style="border:0;cursor:pointer;font-size:1.05rem;margin-top:.8rem" data-en="Send comment">Enviar comentario</button>
 </form>
 <p id="fbStatus" role="status" aria-live="polite"></p>
+<div id="fbTs"></div>
 <script>
-(function(){var f=document.getElementById('fbForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var st=document.getElementById('fbStatus');st.textContent=T('Enviando…','Sending…');fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()}).then(function(d){if(d.success){st.textContent=T('Gracias, tu comentario se envió.','Thank you, your comment was sent.');f.reset();}else{st.textContent=T('No se pudo enviar. Inténtalo de nuevo.','Could not send. Please try again.');}}).catch(function(){st.textContent=T('No se pudo enviar. Revisa tu conexión.','Could not send. Check your connection.');});});})();
+(function(){var f=document.getElementById('fbForm');if(!f)return;
+var st=document.getElementById('fbStatus'),box=document.getElementById('fbTs'),btn=f.querySelector('button[type=submit]');
+var WORKER='https://tv-abierta-comentarios.edwinballadares061.workers.dev',SITEKEY='0x4AAAAAAGcxknR4nzSpikuc';
+var test=/[?&]fbtest=1(&|$)/.test(location.search),busy=false;
+function fin(){busy=false;btn.disabled=false;box.textContent='';}
+function ok(){fin();st.textContent=T('Gracias, tu comentario se envió.','Thank you, your comment was sent.');f.reset();}
+function bad(){fin();st.textContent=T('No se pudo enviar. Inténtalo de nuevo.','Could not send. Please try again.');}
+function loadTs(cb){if(window.turnstile)return cb();var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.async=true;s.onload=function(){cb()};s.onerror=function(){cb(1)};document.head.appendChild(s);}
+function backup(msg,trap){var done=false;
+function stop(good){if(done)return;done=true;clearTimeout(timer);good?ok():bad();}
+var timer=setTimeout(function(){stop(false)},25000);
+st.textContent=T('Enviando por otra vía…','Sending another way…');
+loadTs(function(err){if(err||!window.turnstile)return stop(false);
+window.turnstile.render(box,{sitekey:SITEKEY,callback:function(tok){
+fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensaje:msg,token:tok,botcheck:trap?'1':'',origen:test?'prueba':''})}).then(function(r){return r.json()}).then(function(d){stop(d&&d.success)}).catch(function(){stop(false)});
+},'error-callback':function(){stop(false)}});});}
+f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+var msg=f.elements['mensaje'].value.trim();if(!msg)return;
+var trap=f.elements['botcheck'].checked;
+busy=true;btn.disabled=true;st.textContent=T('Enviando…','Sending…');
+var first=test?Promise.reject(new Error('prueba')):fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){return r.json()});
+first.then(function(d){if(d&&d.success)ok();else backup(msg,trap);}).catch(function(){backup(msg,trap);});
+});})();
 </script>
 <h2 class="donarTit" data-en="Share this page">Compartir esta página</h2>
 <p data-en="If you like TV Abierta, share it with your friends or acquaintances.">Si te gusta TV Abierta, compártela con tus amigos o conocidos.</p>
@@ -224,9 +247,10 @@ try{
 </script>
 <script>
 // Al actualizar esta página, cambia el valor de TVA_VERSION para que la página avise de la nueva versión.
-const TVA_VERSION="2026-11-30.25";
+const TVA_VERSION="2026-12-02.1";
 // Al subir una versión nueva, agrega aquí sus cambios para los usuarios, lo más reciente primero, en formato JSON.
 var TVA_CAMBIOS=[
+{"v": "2026-12-02.1", "c": ["El cuadro de comentarios ahora tiene un respaldo: si no se puede enviar por la vía normal, se envía por otra automáticamente, así no se pierde ningún comentario."], "e": ["The comments box now has a backup: if it cannot be sent the normal way, it is sent another way automatically, so no comment is lost."]},
 {"v": "2026-11-30.25", "c": ["El botón de donar ahora está arriba, justo después del título, para que se encuentre más rápido."], "e": ["The donate button is now at the top, right after the title, so it is easier to find."]},
 {"v": "2026-11-30.24", "c": ["Quité 3 canales que ya no funcionaban: K2, Frisbee y NRT 4 Monclova."], "e": ["Removed 3 channels that no longer worked: K2, Frisbee and NRT 4 Monclova."]},
 {"v": "2026-11-30.23", "c": ["Corregí detalles del inglés."], "e": ["Fixed some details in the English text."]},
